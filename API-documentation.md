@@ -6,7 +6,6 @@ Before continuing check [Installation documentation](https://github.com/speedche
 
 The Speedchecker system needs to register your application identifier (with exception for free version), please communicate with our Speedchecker support team. You will need to know the Bundle Identifier of your application.
 
-| --- |
 
 ### Initialization test
 
@@ -36,8 +35,6 @@ class MySpeedTest: InternetSpeedTestDelegate {
 ```
 
 
-| --- |
-
 ### Start test
 
 ```swift
@@ -52,8 +49,6 @@ class MySpeedTest: InternetSpeedTestDelegate {
         }
     }
 ```
-
-| --- |
 
 
 ### Delegate methods
@@ -106,7 +101,6 @@ class MySpeedTest: InternetSpeedTestDelegate {
 
 # iOS Documentation
 
-| --- |
 
 ## InternetSpeedTest
 
