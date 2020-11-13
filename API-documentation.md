@@ -2,136 +2,161 @@
 
 Before continuing check [Installation documentation](https://github.com/speedchecker/speedchecker-sdk-ios#installation)
 
-### Initialization framework (in AppDelegate class)
+### Register your app framework (only for Paid version)
 
-| import SpeedcheckerReportSDK
-classAppDelegate: UIResponder, UIApplicationDelegate {
+The Speedchecker system needs to register your application identifier (with exception for free version), please communicate with our Speedchecker support team. You will need to know the Bundle Identifier of your application.
 
-funcapplication(\_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -\&gt; Bool {
-SpeedcheckerReportSDK.shared.initialize()
- }
- } |
 | --- |
 
 ### Initialization test
 
-| importSpeedcheckerReportSDKimport SpeedcheckerSDK
-classMySpeedTest: InternetSpeedTestDelegate {
+```swift
+import SpeedcheckerSDK
 
-...
- } |
+class MySpeedTest: InternetSpeedTestDelegate {
+    private var internetTest: InternetSpeedTest?
+    private var locationManager = CLLocationManager() // for free version
+    
+    func init() {
+        // paid version
+        internetTest = InternetSpeedTest(clientID: 49, userID: 0, delegate: self)
+
+        // free version
+        internetTest = InternetSpeedTest(delegate: self)
+        if CLLocationManager.locationServicesEnabled() {
+                locationManager.delegate = self
+                locationManager.desiredAccuracy = kCLLocationAccuracyHundredMeters
+                locationManager.requestWhenInUseAuthorization()
+                locationManager.requestAlwaysAuthorization()
+                locationManager.startUpdatingLocation()
+        }
+    }
+}
+
+```
+
+
 | --- |
 
 ### Start test
 
-| funcstart() {
-SpeedcheckerReportSDK.shared.speedTest(delegate: self) { error in **if**** let** error = error {print(&quot;speedTest did fail: \(error.rawValue)&quot;)}}
- }
- |
+```swift
+    func start() {
+        // paid version
+        internetTest?.start() { error in
+            if (error != .none) { return print("speedTest did fail: \(error.rawValue)") }
+        }
+        // free version
+        internetTest?.startTest() { error in
+            if (error != .none) { return print("speedTest did fail: \(error.rawValue)") }
+        }
+    }
+```
+
 | --- |
 
-###
 
-### Report connection issue - example of case: No signal
+### Delegate methods
 
-| funcreportNoSignal() {SpeedcheckerReportSDK.shared.reportConnectionIssue(type: .noSignal, phoneNumber: &quot;+12223334444&quot;) { (error) inif let error = error {print(&quot;sendReport did fail: \(error)&quot;)}}
- } |
-| --- |
+```swift
+    func internetTest(finish error: SpeedTestError) {
+        // Your code to handle the test finished by error
+    }
+    
+    func internetTest(finish result: SpeedTestResult) {
+        // Your code to handle the test finished
+        print(result.downloadSpeed.mbps)
+        print(result.uploadSpeed.mbps)
+        print(result.latencyInMs)
+    }
+    
+    func internetTest(received servers: [SpeedTestServer]) {
+        //
+    }
+    
+    func internetTest(selected server: SpeedTestServer, latency: Int) {
+        // Your code to handle latency result
+    }
+    
+    func internetTestDownloadStart() {
+        //
+    }
+    
+    func internetTestDownloadFinish() {
+        //
+    }
+    
+    func internetTestDownload(progress: Double, _ speed: SpeedTestSpeed?) {
+        // Your code to handle result during the download test
+    }
+    
+    func internetTestUploadStart() {
+        //
+    }
+    
+    func internetTestUploadFinish() {
+        //
+    }
+    
+    func internetTestUpload(progress: Double, _ speed: SpeedTestSpeed?) {
+        // Your code to handle result during the upload test
+    }
 
-### Delegate finished test
-
-| internetTest(finish error: SpeedTestError) {
-// Your code to handle the test finished by error
- }
- internetTest(finish result: SpeedTestResult) {
-// Your code to handle the test finished successfully with result
- } |
-| --- |
-
-### Delegate test progress
-
-| funcinternetTest(selected server: SpeedTestServer, latency: Int) {
-// Your code to handle latency result
- }
-funcinternetTestDownload(progress: Double, \_ speed: SpeedTestSpeed?) {
-// Your code to handle result during the download test
- }
-funcinternetTestUpload(progress: Double, \_ speed: SpeedTestSpeed?) {
-// Your code to handle result during the upload test
- }
+```
 
 # iOS Documentation
- |
+
 | --- |
 
-## SpeedcheckerReportSDK
+## InternetSpeedTest
 
-This class provides connection issue reporting function and speed test measurement between the device and a speed test server.
+This class provides speed test measurement between the device and a speed test server.
 
-### Functions
+### Functions, paid version
 
-- reportConnectionIssue(type: SpeedcheckerReportSDK.SRIssueType, phoneNumber: String, completion: (Error?) -\&gt; Void)
-- speedTest(delegate: InternetSpeedTestDelegate, completion: ( SpeedTestError?) -\&gt; Void)
+- init(clientID: Int, userID: Int = 0, delegate: InternetSpeedTestDelegate?)
+- start(_ completion: (_: SpeedTestError?) -> Void)
 
-###
+### Functions, free version
 
-### SpeedcheckerReportSDK.SRIssueType
+- init(delegate: InternetSpeedTestDelegate?)
+- startTest(_ completion: (_: SpeedTestError?) -> Void)
 
-This enum provides issue types, typically used by the _reportConnectionIssue(...)_ function.
+## InternetSpeedTestDelegate
 
-#### Cases
-
-- callDrop
-- poorCallQuality
-- noSignal
-- unableToMakeCall
-- noMobileInternet
-- slowInternetSpeed
-
-###
-
-###
-
-### InternetSpeedTestDelegate
-
-This protocol provides results from the _InternetSpeedTest_ class to your code.
+This protocol provides results from the InternetSpeedTest class to your code.
 
 ### Events
 
-##### Speed test finished
-
+#### Speed test finished
 - internetTest(finish error: SpeedTestError)
 - internetTest(finish result: SpeedTestResult)
-
-##### Speed test server connection established
-
+#### Speed test server connection established
 - internetTest(received servers: [SpeedTestServer])
 - internetTest(selected server: SpeedTestServer, latency: Int)
-
-##### Speed test download
-
+#### Speed test download
 - internetTestDownloadStart()
 - internetTestDownloadFinish()
-- internetTestDownload(progress: Double, \_ speed: SpeedTestSpeed?)
-
-##### Speed test upload
-
+- internetTestDownload(progress: Double, _ speed: SpeedTestSpeed?)
+#### Speed test upload
 - internetTestUploadStart()
 - internetTestUploadFinish()
-- internetTestUpload(progress: Double, \_ speed: SpeedTestSpeed?)
+- internetTestUpload(progress: Double, _ speed: SpeedTestSpeed?)
+
 
 ### SpeedTestError
 
-This enum provides types of errors occur during a speed test.
+This enum provides types of errors that occur during a speed test.
 
-#### Cases
+##### Cases
 
 - invalidSettings
 - invalidServers
-- case inProgress
-- case failed
-- case notSaved
-- case cancelled
+- inProgress
+- failed
+- notSaved
+- cancelled
+- locationUndefined
 
 ### SpeedTestResult
 
