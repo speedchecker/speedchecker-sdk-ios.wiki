@@ -50,6 +50,15 @@ class MySpeedTest: InternetSpeedTestDelegate {
     }
 ```
 
+### Stop test
+
+```swift
+    func stop() {
+        internetTest?.forceFinish({ (error) in
+            //
+        })
+    }
+```
 
 ### Delegate methods
 
