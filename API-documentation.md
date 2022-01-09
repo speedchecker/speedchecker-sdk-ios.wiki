@@ -41,11 +41,11 @@ class MySpeedTest: InternetSpeedTestDelegate {
     func start() {
         // paid version
         internetTest?.start() { error in
-            if (error != .none) { return print("speedTest did fail: \(error.rawValue)") }
+            if (error != .ok) { return print("speedTest did fail: \(error.rawValue)") }
         }
         // free version
         internetTest?.startTest() { error in
-            if (error != .none) { return print("speedTest did fail: \(error.rawValue)") }
+            if (error != .ok) { return print("speedTest did fail: \(error.rawValue)") }
         }
     }
 ```
