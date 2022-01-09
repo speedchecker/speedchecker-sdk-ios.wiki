@@ -63,22 +63,22 @@ class MySpeedTest: InternetSpeedTestDelegate {
 ### Delegate methods
 
 ```swift
-    func internetTest(finish error: SpeedTestError) {
+    func internetTestError(error: SpeedTestError) {
         // Your code to handle the test finished by error
     }
     
-    func internetTest(finish result: SpeedTestResult) {
+    func internetTestFinish(result: SpeedTestResult) {
         // Your code to handle the test finished
         print(result.downloadSpeed.mbps)
         print(result.uploadSpeed.mbps)
         print(result.latencyInMs)
     }
     
-    func internetTest(received servers: [SpeedTestServer]) {
+    func internetTestReceived(servers: [SpeedTestServer]) {
         //
     }
     
-    func internetTest(selected server: SpeedTestServer, latency: Int) {
+    func internetTestSelected(server: SpeedTestServer, latency: Int, jitter: Int) {
         // Your code to handle latency result
     }
     
@@ -90,7 +90,7 @@ class MySpeedTest: InternetSpeedTestDelegate {
         //
     }
     
-    func internetTestDownload(progress: Double, _ speed: SpeedTestSpeed?) {
+    func internetTestDownload(progress: Double, speed: SpeedTestSpeed) {
         // Your code to handle result during the download test
     }
     
@@ -102,7 +102,7 @@ class MySpeedTest: InternetSpeedTestDelegate {
         //
     }
     
-    func internetTestUpload(progress: Double, _ speed: SpeedTestSpeed?) {
+    func internetTestUpload(progress: Double, speed: SpeedTestSpeed) {
         // Your code to handle result during the upload test
     }
 
@@ -132,19 +132,19 @@ This protocol provides results from the InternetSpeedTest class to your code.
 ### Events
 
 #### Speed test finished
-- internetTest(finish error: SpeedTestError)
-- internetTest(finish result: SpeedTestResult)
+- internetTestError(error: SpeedTestError)
+- internetTestFinish(result: SpeedTestResult)
 #### Speed test server connection established
-- internetTest(received servers: [SpeedTestServer])
-- internetTest(selected server: SpeedTestServer, latency: Int)
+- internetTestReceived(servers: [SpeedTestServer])
+- internetTestSelected(server: SpeedTestServer, latency: Int, jitter: Int)
 #### Speed test download
 - internetTestDownloadStart()
 - internetTestDownloadFinish()
-- internetTestDownload(progress: Double, _ speed: SpeedTestSpeed?)
+- internetTestDownload(progress: Double, speed: SpeedTestSpeed)
 #### Speed test upload
 - internetTestUploadStart()
 - internetTestUploadFinish()
-- internetTestUpload(progress: Double, _ speed: SpeedTestSpeed?)
+- internetTestUpload(progress: Double, speed: SpeedTestSpeed)
 
 
 ### SpeedTestError
@@ -153,6 +153,7 @@ This enum provides types of errors that occur during a speed test.
 
 ##### Cases
 
+- ok
 - invalidSettings
 - invalidServers
 - inProgress
