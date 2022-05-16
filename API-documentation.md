@@ -160,7 +160,7 @@ Or in source code:
 
 ### Initialization code
 
-Here is example of `BackgroundTest` setup in AppDelegate, which you could also find in our sample project.
+Here is example of `BackgroundTest` setup in AppDelegate, which you could also find in our [sample project](https://github.com/speedchecker/speedchecker-sdk-ios/tree/master/Sample%20in%20Swift).
 
 ```swift
 import UIKit
