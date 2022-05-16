@@ -1,4 +1,4 @@
-## Speed Test integration instructions
+# Speed Test integration instructions
 
 Before continuing check [Installation documentation](https://github.com/speedchecker/speedchecker-sdk-ios#installation)
 
@@ -106,6 +106,118 @@ class MySpeedTest: InternetSpeedTestDelegate {
         // Your code to handle result during the upload test
     }
 
+```
+
+# Background Test integration instructions
+
+### Add required background modes to project
+
+Enable `Location updates` and `Background processing` modes. You can enable them in Signing & Capabilities section in Xcode.
+
+<img width="472" alt="Screen Shot 2022-05-16 at 16 54 41" src="https://user-images.githubusercontent.com/17015457/168622549-5f89c6a2-157a-4498-ac7b-ea72c176be60.png">
+
+Or you can add keys directly to `Info.plist`.
+
+```
+<key>UIBackgroundModes</key>
+<array>
+	<string>location</string>
+	<string>processing</string>
+</array>
+```
+
+### Add location usage descriptions to Info.plist
+
+You should add next keys to `Info.plist`:
+
+<img width="1167" alt="Screen Shot 2022-05-16 at 17 10 51" src="https://user-images.githubusercontent.com/17015457/168625374-889fbb24-4db5-4b60-b021-9ab74eba07f2.png">
+
+Or in source code:
+
+```
+<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+<string>The app will run network tests in the background that may consume up to 100 MB from your mobile data plan. This anonymized data helps Internet providers to perform quality research and improve Internet infrastructure in your area.</string>
+<key>NSLocationAlwaysUsageDescription</key>
+<string>The app will run network tests in the background that may consume up to 100 MB from your mobile data plan. This anonymized data helps Internet providers to perform quality research and improve Internet infrastructure in your area.</string>
+<key>NSLocationWhenInUseUsageDescription</key>
+<string>We need your location to provide accurate speeds by using your nearest server.</string>
+```
+
+### Add BGTaskSchedulerPermittedIdentifiers key to Info.plist
+
+It is required to add this key with value `com.speedchecker.bgtests` to `Info.plist` for background processing to work.
+
+<img width="720" alt="Screen Shot 2022-05-16 at 17 19 39" src="https://user-images.githubusercontent.com/17015457/168626974-e9e83a4e-20d1-46f5-9d36-68ae3a835e49.png">
+
+Or in source code:
+
+```
+<key>BGTaskSchedulerPermittedIdentifiers</key>
+<array>
+	<string>com.speedchecker.bgtests</string>
+</array>
+```
+
+### Initialization code
+
+Here is example of `BackgroundTest` setup in AppDelegate, which you could also find in our sample project.
+
+```swift
+import UIKit
+import CoreLocation
+import SpeedcheckerSDK
+
+@main
+class AppDelegate: UIResponder, UIApplicationDelegate {
+    
+    var window: UIWindow?
+    
+    var backgroundTest: BackgroundTest?
+    var locationManager: CLLocationManager? = CLLocationManager()
+
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+        // Init BackgroundTest with your clientID
+        if backgroundTest == nil {
+            backgroundTest = BackgroundTest(clientID: 0)
+        }
+        
+        // Load your configuration
+        backgroundTest?.loadConfig(launchOptions: launchOptions, completion: { success in
+            // Handle case if configuration was not loaded successfully
+        })
+        
+        // Setup location manager
+        if launchOptions?[UIApplication.LaunchOptionsKey.location] != nil {
+            locationManager = CLLocationManager()
+        }
+        locationManager?.delegate = self
+        backgroundTest?.prepareLocationManager(locationManager: locationManager)
+        
+        // Register BGProcessingTask
+        backgroundTest?.registerBGTask(locationManager)
+        
+        return true
+    }
+    
+    func applicationDidEnterBackground(_ application: UIApplication) {
+        backgroundTest?.applicationDidEnterBackground(locationManager: locationManager)
+    }
+    
+    func applicationDidBecomeActive(_ application: UIApplication) {
+        backgroundTest?.applicationDidBecomeActive(locationManager: locationManager)
+    }
+}
+
+extension AppDelegate: CLLocationManagerDelegate {
+    
+    func locationManager(_ manager: CLLocationManager, didChangeAuthorization status: CLAuthorizationStatus) {
+        backgroundTest?.didChangeAuthorization(manager: manager, status: status)
+    }
+    
+    func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
+        backgroundTest?.didUpdateLocations(manager: manager, locations: locations)
+    }
+}
 ```
 
 # iOS Documentation
