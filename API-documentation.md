@@ -108,7 +108,7 @@ class MySpeedTest: InternetSpeedTestDelegate {
 
 ```
 
-# Background Test integration instructions
+# Background Test integration instructions (only for Paid version)
 
 ### Add required background modes to project
 
