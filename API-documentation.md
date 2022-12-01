@@ -289,6 +289,7 @@ This object provides results once a speed test finished, typically used by the _
 - ipAddress: String?
 - ispName: String?
 - date: Date?
+- timeToFirstByteMs: Int
 
 ### SpeedTestSpeed
 
