@@ -23,11 +23,9 @@ class MySpeedTest: InternetSpeedTestDelegate {
         // free version
         internetTest = InternetSpeedTest(delegate: self)
         if CLLocationManager.locationServicesEnabled() {
-                locationManager.delegate = self
-                locationManager.desiredAccuracy = kCLLocationAccuracyHundredMeters
-                locationManager.requestWhenInUseAuthorization()
-                locationManager.requestAlwaysAuthorization()
-                locationManager.startUpdatingLocation()
+            locationManager.delegate = self
+            locationManager.requestWhenInUseAuthorization()
+            locationManager.requestAlwaysAuthorization()
         }
     }
 }
@@ -195,16 +193,10 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         
         // Register BGProcessingTask
         backgroundTest?.registerBGTask(locationManager)
+
+        // Prompt the user for location permissions at this point, or wherever it best fits within the app's UI flow.
         
         return true
-    }
-    
-    func applicationDidEnterBackground(_ application: UIApplication) {
-        backgroundTest?.applicationDidEnterBackground(locationManager: locationManager)
-    }
-    
-    func applicationDidBecomeActive(_ application: UIApplication) {
-        backgroundTest?.applicationDidBecomeActive(locationManager: locationManager)
     }
 }
 
@@ -290,6 +282,9 @@ This object provides results once a speed test finished, typically used by the _
 - ispName: String?
 - date: Date?
 - timeToFirstByteMs: Int
+- downloadTransferredMb: Double
+- uploadTransferredMb: Double
+- packetLoss: SCPacketLoss?
 
 ### SpeedTestSpeed
 
