@@ -18,7 +18,7 @@ class MySpeedTest: InternetSpeedTestDelegate {
     
     func init() {
         // paid version
-        internetTest = InternetSpeedTest(clientID: 49, userID: 0, delegate: self)
+        internetTest = InternetSpeedTest(licenseKey: "Your license key", delegate: self)
 
         // free version
         internetTest = InternetSpeedTest(delegate: self)
@@ -42,7 +42,7 @@ class MySpeedTest: InternetSpeedTestDelegate {
             if (error != .ok) { return print("speedTest did fail: \(error.rawValue)") }
         }
         // free version
-        internetTest?.startTest() { error in
+        internetTest?.startFreeTest() { error in
             if (error != .ok) { return print("speedTest did fail: \(error.rawValue)") }
         }
     }
@@ -174,9 +174,10 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     var locationManager: CLLocationManager? = CLLocationManager()
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        // Init BackgroundTest with your clientID
+        // Init BackgroundTest with your license key and config URL
         if backgroundTest == nil {
-            backgroundTest = BackgroundTest(clientID: 0)
+            let configURL = "" // use your config URL
+            backgroundTest = BackgroundTest(licenseKey: "Your license key", url: configURL)
         }
         
         // Load your configuration
@@ -221,13 +222,13 @@ This class provides speed test measurement between the device and a speed test s
 
 ### Functions, paid version
 
-- init(clientID: Int, userID: Int = 0, delegate: InternetSpeedTestDelegate?)
+- init(licenseKey: String? = nil, delegate: InternetSpeedTestDelegate)
 - start(_ completion: (_: SpeedTestError?) -> Void)
 
 ### Functions, free version
 
 - init(delegate: InternetSpeedTestDelegate?)
-- startTest(_ completion: (_: SpeedTestError?) -> Void)
+- startFreeTest(_ completion: (_: SpeedTestError?) -> Void)
 
 ## InternetSpeedTestDelegate
 
@@ -265,6 +266,8 @@ This enum provides types of errors that occur during a speed test.
 - notSaved
 - cancelled
 - locationUndefined
+- appISPMismatch
+- invalidlicenseKey
 
 ### SpeedTestResult
 
@@ -276,6 +279,7 @@ This object provides results once a speed test finished, typically used by the _
 - server: SpeedTestServer
 - latencyType: SpeedTestLatencyType
 - latencyInMs: Int
+- jitter: Double
 - downloadSpeed: SpeedTestSpeed
 - uploadSpeed: SpeedTestSpeed
 - ipAddress: String?
