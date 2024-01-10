@@ -223,12 +223,15 @@ This class provides speed test measurement between the device and a speed test s
 ### Functions, paid version
 
 - init(licenseKey: String? = nil, delegate: InternetSpeedTestDelegate)
-- start(_ completion: (_: SpeedTestError?) -> Void)
+- start(_ completion: (SpeedTestError) -> Void)
+- start(_ servers: [SpeedTestServer], completion: (SpeedTestError) -> Void)
+- startWithOptions(_ options: SpeedTestOptions, _ completion: (SpeedTestError?) -> Void)
+- startWithOptions(_ options: SpeedTestOptions, servers: [SpeedTestServer], _ completion: (SpeedTestError?) -> Void)
 
 ### Functions, free version
 
 - init(delegate: InternetSpeedTestDelegate?)
-- startFreeTest(_ completion: (_: SpeedTestError?) -> Void)
+- startFreeTest(_ completion: (SpeedTestError) -> Void)
 
 ## InternetSpeedTestDelegate
 
@@ -290,6 +293,24 @@ This object provides results once a speed test finished, typically used by the _
 - uploadTransferredMb: Double
 - packetLoss: SCPacketLoss?
 
+### SpeedTestServer
+
+This object provides details about server used in speed test.
+
+#### Properties
+
+- ID: Int?
+- type: SCServerType
+- scheme: String?
+- domain: String?
+- port: Int?
+- downloadFolderPath: String?
+- uploadFolderPath: String?
+- uploadScript: String?
+- countryCode: String?
+- country: String?
+- cityName: String?
+
 ### SpeedTestSpeed
 
 This object provides details of some data speed test type.
@@ -310,3 +331,18 @@ This enum provides network types, typically how a device was connected during th
 - any
 - wifi
 - cellular
+
+### SpeedTestOptions
+
+This object provides details about speed test options used in speed test.
+
+#### Properties
+
+- downloadTimeMs: Int
+- uploadTimeMs: Int
+- downloadThreadsCount: Int?
+- uploadThreadsCount: Int?
+- downloadSampleTimeMs: Int
+- uploadSampleTimeMs: Int
+- additionalThreadsCount: Int
+- connectionTimeoutMs: Int
