@@ -338,11 +338,12 @@ This object provides details about speed test options used in speed test.
 
 #### Properties
 
-- downloadTimeMs: Int
-- uploadTimeMs: Int
-- downloadThreadsCount: Int?
-- uploadThreadsCount: Int?
-- downloadSampleTimeMs: Int
-- uploadSampleTimeMs: Int
-- additionalThreadsCount: Int
-- connectionTimeoutMs: Int
+- `downloadTimeMs: Int` - Download speed test duration in milliseconds.
+- `uploadTimeMs: Int` - Upload speed test duration in milliseconds.
+- `downloadThreadsCount: Int?` - Download threads count. If value is `nil` number of threads will be calculated based on active connection.
+- `uploadThreadsCount: Int?` - Upload threads count. If value is `nil` number of threads will be calculated based on active connection.
+- `downloadSampleTimeMs: Int` - Download test sampling time in milliseconds.
+- `uploadSampleTimeMs: Int` - Upload test sampling time in milliseconds.
+- `additionalThreadsCount: Int` - Max number of additional threads.
+- `connectionTimeoutMs: Int` - Connection timeout time in milliseconds.
+- `sendResultsToSpeedChecker` - Enable/disable sending speed test results to SpeedChecker servers.
