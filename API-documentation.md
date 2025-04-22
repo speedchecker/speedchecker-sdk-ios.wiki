@@ -212,6 +212,27 @@ extension AppDelegate: CLLocationManagerDelegate {
 }
 ```
 
+# LaunchTest integration instructions (only for Paid version)
+
+### Initialization code
+
+```swift
+import UIKit
+import SpeedcheckerSDK
+
+@main
+class AppDelegate: UIResponder, UIApplicationDelegate {
+    var launchTest: LaunchTest?
+
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+        // Setup launch test
+        launchTest = LaunchTest(licenseKey: "Your license key", url: "Your config URL")
+        launchTest?.setup(launchOptions: launchOptions)
+        return true
+    }
+}
+```
+
 # iOS Documentation
 
 
@@ -259,11 +280,11 @@ This protocol provides results from the InternetSpeedTest class to your code.
 - internetTestUpload(progress: Double, speed: SpeedTestSpeed)
 
 
-### SpeedTestError
+## SpeedTestError
 
 This enum provides types of errors that occur during a speed test.
 
-##### Cases
+### Cases
 
 - ok
 - invalidSettings
@@ -276,11 +297,11 @@ This enum provides types of errors that occur during a speed test.
 - appISPMismatch
 - invalidlicenseKey
 
-### SpeedTestResult
+## SpeedTestResult
 
 This object provides results once a speed test finished, typically used by the _InternetSpeedTest_ class.
 
-#### Properties
+### Properties
 
 - network: SpeedTestNetwork
 - server: SpeedTestServer
@@ -296,12 +317,13 @@ This object provides results once a speed test finished, typically used by the _
 - downloadTransferredMb: Double
 - uploadTransferredMb: Double
 - packetLoss: SCPacketLoss?
+- testID: String
 
-### SpeedTestServer
+## SpeedTestServer
 
 This object provides details about server used in speed test.
 
-#### Properties
+### Properties
 
 - ID: Int?
 - type: SCServerType
@@ -315,32 +337,32 @@ This object provides details about server used in speed test.
 - country: String?
 - cityName: String?
 
-### SpeedTestSpeed
+## SpeedTestSpeed
 
 This object provides details of some data speed test type.
 
-#### Properties
+### Properties
 
 - kbps: Double
 - mbps: Double
 - descriptionInKbps: String
 - descriptionInMbps: String
 
-### SpeedTestNetworkType
+## SpeedTestNetworkType
 
 This enum provides network types, typically how a device was connected during the speed test.
 
-#### Cases
+### Cases
 
 - any
 - wifi
 - cellular
 
-### SpeedTestOptions
+## SpeedTestOptions
 
 This object provides details about speed test options used in speed test.
 
-#### Properties
+### Properties
 
 - `downloadTimeMs: Int` - Download speed test duration in milliseconds.
 - `uploadTimeMs: Int` - Upload speed test duration in milliseconds.
@@ -351,3 +373,28 @@ This object provides details about speed test options used in speed test.
 - `additionalThreadsCount: Int` - Max number of additional threads.
 - `connectionTimeoutMs: Int` - Connection timeout time in milliseconds.
 - `sendResultsToSpeedChecker` - Enable/disable sending speed test results to SpeedChecker servers.
+
+## BackgroundTest
+
+This class provides background test measurements between the device and a test servers.
+
+### Functions
+
+- init(licenseKey: String? = nil, url: String? = nil, testsEnabled: Bool = true)
+- setBackgroundNetworkTesting(testsEnabled: Bool)
+- getBackgroundNetworkTestingEnabled() -> Bool
+- prepareLocationManager(locationManager: CLLocationManager?)
+- registerBGTask(_ locationManager: CLLocationManager?)
+- loadConfig(launchOptions: [UIApplication.LaunchOptionsKey: Any]?, completion: @escaping (Bool) -> Void)
+- didChangeAuthorization(manager: CLLocationManager, status: CLAuthorizationStatus)
+- didUpdateLocations(manager: CLLocationManager, locations: [CLLocation])
+
+## LaunchTest
+
+Manages tests on app launch.
+
+### Functions
+
+- init(licenseKey: String? = nil, url: String? = nil, enabled: Bool = true, logsEnabled: Bool = false)
+- setup(launchOptions: [UIApplication.LaunchOptionsKey : Any]?)
+- setEnabled(_ enabled: Bool)
