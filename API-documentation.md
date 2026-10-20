@@ -245,8 +245,8 @@ This class provides speed test measurement between the device and a speed test s
 - init(licenseKey: String? = nil, delegate: InternetSpeedTestDelegate)
 - start(_ completion: (SpeedTestError) -> Void)
 - start(_ servers: [SpeedTestServer], completion: (SpeedTestError) -> Void)
-- startWithOptions(_ options: SpeedTestOptions, _ completion: (SpeedTestError?) -> Void)
-- startWithOptions(_ options: SpeedTestOptions, servers: [SpeedTestServer], _ completion: (SpeedTestError?) -> Void)
+- startWithOptions(_ options: SpeedTestOptions, _ completion: (SpeedTestError) -> Void)
+- startWithOptions(_ options: SpeedTestOptions, servers: [SpeedTestServer], _ completion: (SpeedTestError) -> Void)
 
 ### Functions, free version
 
@@ -318,6 +318,7 @@ This object provides results once a speed test finished, typically used by the _
 - uploadTransferredMb: Double
 - packetLoss: SCPacketLoss?
 - testID: String
+- location: CLLocation?
 
 ## SpeedTestServer
 
